@@ -22,14 +22,12 @@
 .navHome .link { color: #c4c4d7; font-size: .9375rem; }
 .navHome .link:hover { color: #fff; }
 .navHome .link::after { background: #ffc85c; }
-.navHome .cta { border-radius: 4px; font-size: .875rem; }
 .navHome .menuBtn span { background: #fff; }
 .navLight { background: #fff; border-bottom-color: rgba(13, 13, 62, .06); }
 .navLight .logo { color: var(--navy); }
 .navLight .link { color: #505065; }
 .navLight .link:hover { color: var(--navy); }
 .navLight .menuBtn span { background: var(--navy); }
-.navLight .cta { border-radius: 100px; }
 /* 서브 페이지: 페이지 타이틀과 이어지도록 맨 위에선 헤더 하단선 숨김 (스크롤 시에만 표시) */
 .navSub:not(.navScrolled) { border-bottom-color: transparent; }
 @media (max-width: 1100px) { .navHome .inner { padding-left: 40px; padding-right: 40px; } }
@@ -42,7 +40,7 @@
   height: 100%;
   display: flex;
   align-items: center;
-  /* 로고는 왼쪽, 메뉴와 문의하기 버튼은 오른쪽으로 묶는다 */
+  /* 로고는 왼쪽, 메뉴는 오른쪽 */
   justify-content: flex-start;
 }
 
@@ -71,7 +69,6 @@
   gap: 36px;
   list-style: none;
   margin-left: auto;
-  margin-right: 40px;
 }
 
 .link {
@@ -129,25 +126,6 @@
   padding: 1px 6px;
   border-radius: 4px;
   white-space: nowrap;
-}
-
-/* CTA Button */
-.cta {
-  display: inline-flex;
-  align-items: center;
-  padding: 11px 26px;
-  background: var(--point);
-  color: var(--accent-text);
-  font-size: 0.95rem;
-  font-weight: 600;
-  border-radius: 100px;
-  text-decoration: none;
-  transition: all 0.25s ease;
-}
-
-.cta:hover {
-  background: var(--point-hover);
-  transform: translateY(-2px);
 }
 
 /* Mobile Menu Button */
@@ -225,21 +203,9 @@
   text-decoration: none;
 }
 
-.mobileCta {
-  display: inline-flex;
-  align-items: center;
-  padding: 12px 32px;
-  background: var(--point);
-  color: var(--accent-text) !important;
-  border-radius: 100px;
-  font-weight: 600;
-  margin-top: 16px;
-}
-
 @media (max-width: 900px) {
   .inner { padding: 0 24px; }
   .links { display: none; }
-  .cta { display: none; }
   .menuBtn { display: flex; margin-left: auto; }
   .mobileMenu { display: flex; }
 }

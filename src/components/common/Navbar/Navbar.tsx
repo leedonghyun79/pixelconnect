@@ -79,10 +79,6 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <Link href="/contact" className={styles.cta}>
-          문의하기
-        </Link>
-
         <button
           className={`${styles.menuBtn} ${menuOpen ? styles.menuBtnOpen : ''}`}
           onClick={() => setMenuOpen(!menuOpen)}
@@ -103,9 +99,6 @@ export default function Navbar() {
             {link.label}
           </Link>
         ))}
-        <Link href="/contact" className={styles.mobileCta} onClick={() => setMenuOpen(false)}>
-          문의하기
-        </Link>
       </div>
     </>
   );
