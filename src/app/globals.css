@@ -3,7 +3,6 @@
    Navy-White Professional Brand Theme
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 /*
   컬러 팔레트 참조: https://colorhunt.co/palette/1e104e452e5aff653fffc85c
@@ -56,13 +55,13 @@
   --shadow-card: 0 2px 8px rgba(13, 13, 62, 0.04);
 
   /* Typography */
-  --font-display: 'Poppins', sans-serif;
+  --font-display: var(--font-poppins), sans-serif;
   --font-serif: 'Playfair Display', serif;
   --font-body: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Sizing */
   --nav-height: 80px;
-  --container-max: 1360px;
+  --container-max: 1440px;
   --radius-sm: 8px;
   --radius-md: 16px;
   --radius-lg: 24px;
@@ -90,7 +89,7 @@ html {
 
 body {
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--text-primary);
   background-color: var(--white);
@@ -219,6 +218,11 @@ h1, h2, h3, h4, h5, h6 {
 .fade-up.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-up { opacity: 1; transform: none; transition: none; }
 }
 
 /* Sequential fade animations */

@@ -1,73 +1,38 @@
-'use client';
-import Script from 'next/script';
-import styles from './ServiceDetail.module.css';
+import { Check } from 'lucide-react';
+import SculptedIcon from '@/components/SculptedIcon/SculptedIcon';
 import Reveal from '@/components/common/Reveal/Reveal';
-
-declare global {
-  namespace JSX {
-    interface IntrinsicElements {
-      'lord-icon': any;
-    }
-  }
-}
+import WaveText from '@/components/common/WaveText/WaveText';
+import styles from './ServiceDetail.module.css';
 
 const services = [
-  {
-    icon: 'gqzfzudq',
-    title: '웹사이트 제작',
-    desc: '브랜드 아이덴티티를 반영한 맞춤형 웹사이트를 제작합니다. 반응형 디자인으로 PC·모바일 어디서든 최적의 경험을 제공합니다.',
-    features: ['맞춤형 디자인', '반응형 레이아웃', 'SEO 최적화', '빠른 로딩 속도'],
-  },
-  {
-    icon: 'nobciafz',
-    title: '맞춤형 개발',
-    desc: '정형화된 템플릿으로는 어려운 요구사항을 직접 개발합니다. 예약, 관리자 페이지, 외부 API 연동 등 비즈니스에 필요한 기능을 맞춤 제작합니다.',
-    features: ['맞춤 기능 개발', '관리자 페이지', '외부 API 연동', '데이터베이스 설계'],
-  },
-  {
-    icon: 'nocovwne',
-    title: '랜딩페이지',
-    desc: '광고와 연계된 고전환 랜딩페이지를 제작합니다. 명확한 CTA와 설득 구조로 문의 전환율을 높입니다.',
-    features: ['전환 최적화 구조', '광고 연계 설계', 'A/B 테스트 지원', '빠른 제작 (1주)'],
-  },
-  {
-    icon: 'sbiheqdr',
-    title: '유지보수·운영',
-    desc: '런칭 후에도 사이트 수정, 오류 처리, 콘텐츠 업데이트를 지속적으로 지원합니다. 홈페이지가 살아있는 동안 함께합니다.',
-    features: ['텍스트·이미지 수정', '기능 오류 처리', '정기 점검', '운영 컨설팅'],
-  },
-];
+  { icon: 'website', title: '브랜드를 가장 잘 보여주는 웹사이트', desc: '브랜드의 이야기가 첫인상부터 전해지도록. 콘텐츠의 흐름과 디자인, 반응형 화면까지 하나의 경험으로 설계합니다.', features: ['브랜드 맞춤 디자인', '반응형 레이아웃', '기본 SEO', '로딩 속도 최적화'] },
+  { icon: 'development', title: '비즈니스에 맞춰 작동하는 기능', desc: '예약부터 관리자 페이지, 외부 API 연동까지. 정형화된 틀에 맞추기 어려웠던 요구사항을 직접 개발합니다.', features: ['맞춤 기능 개발', '관리자 페이지', '외부 API 연동', '데이터베이스 설계'] },
+  { icon: 'landing', title: '관심을 다음 행동으로 잇는 페이지', desc: '광고의 메시지와 방문자의 기대를 연결합니다. 핵심을 전하는 콘텐츠와 명확한 문의 동선으로 랜딩페이지를 만듭니다.', features: ['전환을 고려한 구조', '광고 연계 설계', '명확한 CTA', '모바일 최적화'] },
+  { icon: 'care', title: '오픈 이후에도 이어지는 파트너십', desc: '텍스트 하나의 수정부터 기능 점검까지. 런칭 이후에도 사이트가 안정적으로 운영되도록 함께 관리합니다.', features: ['텍스트·이미지 수정', '기능 오류 처리', '정기 점검', '운영 상담'] },
+] as const;
 
 export default function ServiceDetail() {
   return (
-    <>
-      <Script src="https://cdn.lordicon.com/lordicon.js" strategy="lazyOnload" />
-      <section className={styles.section}>
-        <div className={styles.container}>
-          <div className={styles.grid}>
-            {services.map((s, i) => (
-              <Reveal key={i} delay={(i % 2) * 0.18} className={styles.cardReveal}>
-                <div className={styles.card}>
-                  <lord-icon
-                    src={`https://cdn.lordicon.com/${s.icon}.json`}
-                    trigger="loop"
-                    delay={`${1000 + i * 500}`}
-                    colors="primary:#0d0d3e,secondary:#ffc85c"
-                    className={styles.icon}
-                  ></lord-icon>
-                  <h2 className={styles.title}>{s.title}</h2>
-                  <p className={styles.desc}>{s.desc}</p>
-                  <div className={styles.features}>
-                    {s.features.map((f, fi) => (
-                      <span key={fi} className={styles.feature}>{f}</span>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+    <section className={styles.section} aria-labelledby="services-title">
+      <div className={styles.container}>
+        <div className={styles.header}><WaveText id="services-title">제공 서비스</WaveText><p className={styles.headerSub}>브랜드 사이트부터 운영 관리까지, 필요한 만큼 맡기실 수 있습니다.</p></div>
+        <div className={styles.grid}>
+          {services.map(({ icon, ...service }, i) => (
+            <Reveal key={service.title} delay={(i % 2) * 0.18} className={styles.cell}>
+              <article className={styles.card}>
+                <SculptedIcon kind={icon} size={72} className={styles.icon} />
+                <h3 className={styles.title}>{service.title}</h3>
+                <p className={styles.desc}>{service.desc}</p>
+                <ul className={styles.features}>
+                  {service.features.map(feature => (
+                    <li key={feature}><Check size={16} strokeWidth={2.2} aria-hidden="true" />{feature}</li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
+          ))}
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

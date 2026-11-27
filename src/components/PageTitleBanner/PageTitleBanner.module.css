@@ -1,102 +1,37 @@
-.hero {
-  background: var(--white);
-  padding: 120px 0 48px;
-  margin-top: var(--nav-height);
+.hero { position: relative; isolation: isolate; overflow: hidden; background: #0d0d3e; color: #fff; padding: 48px 0 80px; margin-top: var(--nav-height); }
+.decorations { position: absolute; z-index: -1; width: 300px; height: 280px; right: 5%; top: 76px; pointer-events: none; }
+.cubeMain { position: absolute; right: 70px; top: 0; animation: cubeFloat 8s ease-in-out infinite; }
+.cubeSecondary { position: absolute; right: 0; bottom: 0; animation: cubeFloat 10s ease-in-out -3s infinite reverse; }
+@keyframes cubeFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.heroPale { background: #141444; }
+.heroNavy { background: #0d0d3e; }
+.container { max-width: 1440px; margin: auto; padding: 0 64px; }
+.breadcrumb { display: flex; align-items: center; gap: 10px; color: #a8a8c3; font-size: .8125rem; margin-bottom: 54px; }
+.breadcrumb a:hover { color: #ffc85c; }
+.breadcrumbSep { opacity: .5; }
+.eyebrow { color: #ffc85c; font-family: var(--font-poppins), sans-serif; font-size: .75rem; letter-spacing: .15em; margin-bottom: 22px; }
+.title { font-size: clamp(2.5rem, 4.7vw, 4.25rem); font-weight: 650; color: #fff; letter-spacing: -.055em; line-height: 1.25; margin-bottom: 28px; max-width: min(1050px, calc(100% - 260px)); }
+.sub { font-size: 1rem; color: #c0c0d6; line-height: 1.9; max-width: 670px; }
+.hero a:focus-visible { outline: 2px solid #ffc85c; outline-offset: 6px; }
+.heroSimple { background: #fff; color: var(--navy); padding: 64px 0 80px; }
+.heroSimple .title { color: var(--navy); font-size: clamp(2rem, 3.5vw, 3.25rem); font-weight: 700; line-height: 1.3; max-width: none; margin-bottom: 24px; }
+.heroSimple .sub { color: var(--navy-muted); line-height: 1.7; max-width: none; }
+.heroSimple .breadcrumb { color: var(--navy-muted); margin-bottom: 32px; }
+.heroSimple .breadcrumb a:hover { color: var(--navy); }
+@media (max-width: 1100px) {
+  .container { padding: 0 40px; }
+  .decorations { right: 0; transform: scale(.72); transform-origin: top right; }
+  .title { max-width: calc(100% - 160px); }
 }
-
-.heroPale {
-  background: var(--navy-pale);
-}
-
-.heroNavy {
-  background: var(--navy-pale);
-}
-
-.container {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 0 48px;
-}
-
-.eyebrow {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--navy-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  margin-bottom: 16px;
-}
-
-.heroNavy .eyebrow {
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.title {
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: -0.03em;
-  color: var(--text-primary);
-  margin-bottom: 16px;
-}
-
-.heroNavy .title {
-  color: #fff;
-}
-
-.sub {
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--navy-muted);
-  max-width: 560px;
-}
-
-@media (max-width: 768px) {
-  .title {
-    font-size: 24px;
-  }
-  .sub {
-    font-size: 15px;
-  }
-}
-
-.heroNavy .sub {
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin-bottom: 32px;
-}
-
-.heroNavy .breadcrumb {
-  color: rgba(255, 255, 255, 0.4);
-}
-
-.breadcrumb a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.breadcrumb a:hover {
-  color: var(--navy);
-}
-
-.heroNavy .breadcrumb a:hover {
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.breadcrumbSep {
-  font-size: 0.6rem;
-}
-
-@media (max-width: 768px) {
-  .hero { padding: 80px 0 56px; }
+@media (max-width: 680px) {
+  .hero { padding: 28px 0 56px; }
   .container { padding: 0 24px; }
+  .breadcrumb { margin-bottom: 36px; font-size: .75rem; }
+  .eyebrow { margin-bottom: 18px; }
+  .title { font-size: clamp(2rem, 7.7vw, 3rem); line-height: 1.35; margin-bottom: 22px; max-width: none; }
+  .decorations { right: 8px; top: 12px; transform: scale(.4); }
+  .heroSimple { padding: 40px 0 48px; }
+  .heroSimple .title { font-size: clamp(1.75rem, 7vw, 2.5rem); margin-bottom: 20px; }
+  .heroSimple .sub { font-size: .9375rem; }
 }
+@media (prefers-reduced-motion: reduce) { .cubeMain, .cubeSecondary { animation: none; } }

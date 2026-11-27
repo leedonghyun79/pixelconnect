@@ -50,7 +50,7 @@ export default function Navbar() {
 
   return (
     <>
-    <nav className={`${styles.nav} ${scrolled ? styles.navScrolled : ''}`}>
+    <nav aria-label="주 메뉴" className={`${styles.nav} ${styles.navHome} ${styles.navLight} ${pathname !== '/' ? styles.navSub : ''} ${scrolled ? styles.navScrolled : ''}`}>
       <div className={styles.inner}>
         <Link href="/" className={styles.logo} onClick={handleLogoClick} aria-label="픽셀커넥트 홈">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -69,7 +69,8 @@ export default function Navbar() {
               ) : (
                 <Link
                   href={link.href}
-                  className={`${styles.link} ${pathname === link.href ? styles.linkActive : ''}`}
+                  aria-current={pathname.startsWith(link.href) ? 'page' : undefined}
+                  className={`${styles.link} ${pathname.startsWith(link.href) ? styles.linkActive : ''}`}
                 >
                   {link.label}
                 </Link>
@@ -86,6 +87,8 @@ export default function Navbar() {
           className={`${styles.menuBtn} ${menuOpen ? styles.menuBtnOpen : ''}`}
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="메뉴"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
         >
           <span /><span /><span />
         </button>
@@ -94,7 +97,7 @@ export default function Navbar() {
 
       {/* Mobile Menu — nav 의 backdrop-filter 가 position:fixed 의 기준(containing block)을 nav 로 바꿔
           사파리(iOS)에서 높이가 0으로 접히므로 nav 밖 형제 요소로 둔다 */}
-      <div className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`}>
+      <div id="mobile-navigation" aria-hidden={!menuOpen} className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`}>
         {navLinks.filter(l => !l.disabled).map(link => (
           <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
             {link.label}

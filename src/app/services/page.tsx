@@ -19,10 +19,10 @@ export default function ServicesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
       <PageTitleBanner
-        eyebrow="SERVICES"
+        variant="simple"
+        breadcrumb="서비스"
         title="홈페이지 제작 서비스와 비용"
         sub={<>기획부터 디자인, 개발, 유지보수까지 홈페이지가<br />필요한 순간부터 운영이 안정될 때까지 책임집니다.</>}
-        breadcrumb="서비스"
       />
 
       {/* 서비스 상세 항목 */}

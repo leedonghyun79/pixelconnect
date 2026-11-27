@@ -1,28 +1,3 @@
-.section {
-  background: var(--navy-pale);
-  padding: 100px 0;
-  position: relative;
-  z-index: 4;
-}
-
-.container {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 0 48px;
-}
-
-.header {
-  margin-bottom: 56px;
-}
-
-.sub {
-  font-size: 18px;
-  color: var(--navy-muted);
-  line-height: 1.5;
-  margin-top: 8px;
-  word-break: keep-all;
-}
-
 /* Body: timeline + aside */
 .body {
   display: grid;
@@ -104,9 +79,6 @@
   color: #fff;
 }
 
-.stepHighlight .stepDesc {
-  color: rgba(255, 255, 255, 0.7);
-}
 
 .stepNum {
   font-family: var(--font-display);
@@ -222,12 +194,6 @@
   border-radius: var(--radius-pill);
 }
 
-.stepDesc {
-  font-size: 19px;
-  color: var(--navy-muted);
-  line-height: 1.5;
-  word-break: keep-all;
-}
 
 @media (max-width: 980px) {
   .body {
@@ -240,11 +206,6 @@
 }
 
 @media (max-width: 768px) {
-  .section { padding: 72px 0 100px; }
-  .container { padding: 0 24px; }
-  .sub {
-    font-size: 17px;
-  }
   .step {
     grid-template-columns: 36px 1fr;
     gap: 12px;
@@ -254,9 +215,6 @@
   }
   .stepTitle {
     font-size: 18px;
-  }
-  .stepDesc {
-    font-size: 16px;
   }
   .stepDetail {
     font-size: 15px;

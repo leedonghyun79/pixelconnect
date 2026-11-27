@@ -46,7 +46,8 @@ export default async function ColumnPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <PageTitleBanner
-        eyebrow="COLUMN"
+        variant="simple"
+        breadcrumb="칼럼"
         title="인사이트 & 전략"
         sub={
           <>
@@ -54,7 +55,6 @@ export default async function ColumnPage() {
             브랜드 성장에 도움이 되는 글을 만나보세요.
           </>
         }
-        breadcrumb="칼럼"
       />
 
       <ColumnList articles={articles} />

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { formatDate } from '@/utils/formatDate';
 import styles from '../../page.module.css';
 import Reveal from '@/components/common/Reveal/Reveal';
+import SculptedIcon from '@/components/SculptedIcon/SculptedIcon';
 
 const categories = ['전체', '홈페이지 기획', '전환율 최적화', '유지보수', '디자인 트렌드', '마케팅'];
 
@@ -28,6 +29,7 @@ export default function ColumnList({ articles }: { articles: ColumnCard[] }) {
             <button
               key={cat}
               onClick={() => setActive(cat)}
+              aria-pressed={active === cat}
               className={`${styles.filterBtn} ${active === cat ? styles.filterActive : ''}`}
             >
               {cat}
@@ -49,7 +51,7 @@ export default function ColumnList({ articles }: { articles: ColumnCard[] }) {
                         className={styles.thumbImg}
                       />
                     ) : (
-                      <div className={styles.thumbInner} />
+                      <div className={styles.thumbInner}><SculptedIcon kind="insights" size={160} className={styles.thumbArtwork} /><span className={styles.thumbLabel}>PIXEL INSIGHTS</span></div>
                     )}
                   </div>
                   <div className={styles.cardBody}>
@@ -66,7 +68,7 @@ export default function ColumnList({ articles }: { articles: ColumnCard[] }) {
         </div>
 
         {filtered.length === 0 && (
-          <p className={styles.empty}>
+          <p className={styles.empty} role="status">
             {articles.length === 0
               ? '아직 발행된 칼럼이 없습니다.'
               : '해당 카테고리의 글이 아직 없습니다.'}

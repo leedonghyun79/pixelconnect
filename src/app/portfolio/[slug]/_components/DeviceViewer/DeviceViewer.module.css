@@ -14,7 +14,7 @@
   padding: 4px;
   background: var(--navy-pale);
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-pill);
+  border-radius: 4px;
 }
 
 .toggleBtn {
@@ -28,7 +28,7 @@
   color: var(--text-muted);
   background: transparent;
   border: none;
-  border-radius: var(--radius-pill);
+  border-radius: 3px;
   cursor: pointer;
   transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out);
 }
@@ -38,7 +38,7 @@
 }
 
 .toggleBtn[aria-pressed='true'] {
-  background: var(--white);
+  background: var(--accent);
   color: var(--navy);
   box-shadow: var(--shadow-md);
 }
@@ -69,7 +69,7 @@
 /* 썸네일 테두리: 밝은 배경과 겹쳐도 경계가 보이도록 옅은 보더 */
 .cover {
   width: 100%;
-  border-radius: 16px;
+  border-radius: 3px;
   overflow: hidden;
   background: var(--navy-pale);
   border: 1px solid var(--border-hover);

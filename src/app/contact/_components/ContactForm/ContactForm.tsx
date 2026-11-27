@@ -64,7 +64,7 @@ export default function ContactForm() {
         <div className={styles.grid}>
           {/* Left: Info */}
           <div className={styles.info}>
-            <h3 className={styles.infoTitle}>상담 프로세스</h3>
+            <h2 className={styles.infoTitle}>대화에서 시작하는<br />새로운 프로젝트.</h2>
             <div className={styles.steps}>
               {[
                 { num: '01', title: '문의 접수', desc: '아래 양식 또는 카카오톡으로 문의해주세요.' },
@@ -90,12 +90,12 @@ export default function ContactForm() {
               </div>
               <div className={styles.method}>
                 <span className={styles.methodLabel}>전화</span>
-                <span className={styles.methodValue}>010-7920-8157</span>
+                <a href="tel:010-7920-8157" className={styles.methodValue}>010-7920-8157</a>
               </div>
               <div className={styles.method}>
                 <span className={styles.methodLabel}>카카오톡</span>
                 <a href="https://pf.kakao.com/_xoDxkuX/friend" target="_blank" rel="noopener noreferrer" className={styles.methodValue}>
-                  카카오 채널 문의하기 →
+                  카카오 채널 문의하기
                 </a>
               </div>
             </div>
@@ -103,6 +103,8 @@ export default function ContactForm() {
 
           {/* Right: Form */}
           <div className={styles.formWrap}>
+            <h2 className={styles.formTitle}>프로젝트를 들려주세요.</h2>
+            <p className={styles.formIntro}>어떤 홈페이지를 만들고 싶으신가요?<br />필요한 내용부터 차근차근 함께 정리하겠습니다.</p>
             <form className={styles.form} onSubmit={handleSubmit}>
               {/* 허니팟: 사람 눈에 안 보임 */}
               <input
@@ -118,31 +120,32 @@ export default function ContactForm() {
 
               <div className={styles.row}>
                 <div className={styles.field}>
-                  <label className={styles.label}>이름 *</label>
+                  <label htmlFor="inquiry-name" className={styles.label}>이름 *</label>
                   <input
-                    type="text" placeholder="홍길동" className={styles.input}
+                    id="inquiry-name" autoComplete="name" aria-required="true" type="text" placeholder="홍길동" className={styles.input}
                     value={name} onChange={(e) => setName(e.target.value)}
                   />
                 </div>
                 <div className={styles.field}>
-                  <label className={styles.label}>이메일 *</label>
+                  <label htmlFor="inquiry-email" className={styles.label}>이메일 *</label>
                   <input
-                    type="email" placeholder="example@email.com" className={styles.input}
+                    id="inquiry-email" autoComplete="email" aria-required="true" type="email" placeholder="example@email.com" className={styles.input}
                     value={email} onChange={(e) => setEmail(e.target.value)}
                   />
                 </div>
               </div>
               <div className={styles.row}>
                 <div className={styles.field}>
-                  <label className={styles.label}>연락처</label>
+                  <label htmlFor="inquiry-phone" className={styles.label}>연락처</label>
                   <input
-                    type="tel" placeholder="010-0000-0000" className={styles.input}
+                    id="inquiry-phone" autoComplete="tel" type="tel" placeholder="010-0000-0000" className={styles.input}
                     value={phone} onChange={(e) => setPhone(e.target.value)}
                   />
                 </div>
                 <div className={styles.field}>
-                  <label className={styles.label}>필요한 서비스</label>
+                  <label htmlFor="inquiry-service" className={styles.label}>필요한 서비스</label>
                   <select
+                    id="inquiry-service"
                     className={styles.select}
                     value={service} onChange={(e) => setService(e.target.value)}
                   >
@@ -156,8 +159,9 @@ export default function ContactForm() {
                 </div>
               </div>
               <div className={styles.field}>
-                <label className={styles.label}>프로젝트 설명</label>
+                <label htmlFor="inquiry-message" className={styles.label}>프로젝트 설명 *</label>
                 <textarea
+                  id="inquiry-message" aria-required="true"
                   placeholder="프로젝트에 대해 자유롭게 설명해주세요. 참고 사이트, 원하는 기능, 예산 등 어떤 내용이든 괜찮습니다."
                   className={styles.textarea}
                   rows={6}
@@ -188,11 +192,11 @@ export default function ContactForm() {
               <TurnstileWidget onToken={onToken} />
 
               <button type="submit" className={styles.submitBtn} disabled={status === 'sending'}>
-                {status === 'sending' ? '전송 중...' : '무료 상담 신청하기 →'}
+                {status === 'sending' ? '전송 중...' : '무료 상담 신청하기'}
               </button>
 
               {status === 'error' ? (
-                <p className={styles.note} style={{ color: '#c0392b' }}>{errorMsg}</p>
+                <p role="alert" className={styles.note} style={{ color: '#c0392b' }}>{errorMsg}</p>
               ) : (
                 <p className={styles.note}>
                   * 상담은 무료이며, 평균 1시간 이내 회신드립니다.

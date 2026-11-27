@@ -1,132 +1,21 @@
-.footer {
-  position: relative;
-  background: var(--navy);
-  padding: 48px 0;
-  /* FinalCTA 하단과의 서브픽셀 틈(흰 줄) 제거 */
-  margin-top: -1px;
-}
-
-.container {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 0 48px;
-}
-
-.inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 40px;
-}
-
-/* Left */
-.left {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.bizInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.bizInfo p {
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.55);
-  line-height: 1.5;
-}
-
-.company {
-  color: rgba(255, 255, 255, 0.75) !important;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  margin-bottom: 2px;
-}
-
-.telLink {
-  color: inherit;
-  text-decoration: none;
-}
-
-.copyright {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.55);
-}
-
-/* Right */
-.right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 14px;
-}
-
-.menu {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 20px;
-}
-
-.menuLink {
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.55);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.menuLink:hover {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.legal {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.legalItem {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.legalLink {
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.55);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.legalLink:hover {
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.divider {
-  color: rgba(255, 255, 255, 0.2);
-  font-size: 0.75rem;
-}
-
-@media (max-width: 768px) {
-  .footer {
-    /* 하단 고정 "제작 중" 안내 배지에 마지막 줄이 가리지 않도록 여유 확보 */
-    padding-top: 0px;
-    padding-bottom: 64px;
-  }
-  .container {
-    padding: 0 24px;
-  }
-  .inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .right {
-    align-items: flex-start;
-  }
-  .menu {
-    justify-content: flex-start;
-  }
-}
+.footer { position: relative; background: #0d0d3e; padding: 44px 0 40px; margin-top: -1px; color: #b9b9cf; }
+.container { max-width: 1440px; margin: auto; padding: 0 64px; }
+.inner { display: flex; justify-content: space-between; align-items: flex-start; gap: 48px; border-top: 1px solid #ffffff20; padding-top: 36px; }
+.left { display: flex; flex-direction: column; gap: 24px; }
+.bizInfo { display: flex; flex-direction: column; gap: 7px; }
+.bizInfo p { font-size: .8125rem; line-height: 1.8; color: #b0b0c8; }
+.bizInfo .company { font-family: var(--font-poppins), var(--font-body); font-size: .9375rem; color: #fff; margin-bottom: 10px; }
+.telLink:hover { color: #ffc85c; }
+.copyright { font-size: .75rem; color: #9999b7; line-height: 1.8; }
+.right { display: flex; flex-direction: column; align-items: flex-end; gap: 24px; }
+.menu { display: flex; flex-wrap: wrap; gap: 28px; }
+.menuLink { font-size: .875rem; color: #d1d1e2; }
+.menuLink:hover { color: #ffc85c; }
+.legal { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.legalItem { display: flex; align-items: center; gap: 12px; }
+.legalLink { font-size: .8125rem; color: #acacc6; }
+.legalLink:hover { color: #fff; }
+.divider { color: #ffffff40; font-size: .75rem; }
+.footer a:focus-visible, .footer button:focus-visible { outline: 2px solid #ffc85c; outline-offset: 5px; }
+@media (max-width: 1100px) { .container { padding: 0 40px; } }
+@media (max-width: 680px) { .footer { padding: 0 0 40px; } .container { padding: 0 24px; } .inner { flex-direction: column; gap: 28px; padding-top: 32px; } .right { align-items: flex-start; gap: 20px; } .menu { gap: 24px; } }

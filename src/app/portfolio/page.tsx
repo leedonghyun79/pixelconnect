@@ -13,7 +13,8 @@ export default function PortfolioPage() {
   return (
     <main>
       <PageTitleBanner
-        eyebrow="OUR WORK"
+        variant="simple"
+        breadcrumb="포트폴리오"
         title="포트폴리오"
         sub={
           <>
@@ -21,7 +22,6 @@ export default function PortfolioPage() {
             픽셀커넥트의 성공적인 프로젝트 결과물을 확인해보세요.
           </>
         }
-        breadcrumb="포트폴리오"
       />
 
       {/* 포트폴리오 그리드 */}

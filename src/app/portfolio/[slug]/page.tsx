@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { portfolioProjects, getPortfolioProject } from '@/data/portfolio';
 import DeviceViewer from './_components/DeviceViewer/DeviceViewer';
+import FinalCTA from '@/components/FinalCTA/FinalCTA';
+import Reveal from '@/components/common/Reveal/Reveal';
 import styles from './page.module.css';
 
 export function generateStaticParams() {
@@ -111,25 +113,22 @@ export default async function PortfolioDetailPage({
         {galleryImages.length > 0 && (
           <div className={styles.gallery}>
             {galleryImages.map((img, i) => (
-              <div key={i} className={styles.galleryImg}>
+              <Reveal key={i} className={styles.galleryImg}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={img} alt={`${project.title} 이미지 ${i + 2}`} className={styles.coverImg} />
-              </div>
+              </Reveal>
             ))}
           </div>
         )}
 
         <div className={styles.footer}>
           <div className={styles.footerInner}>
-            <h3>지금 준비 중인 홈페이지가 있으신가요?</h3>
-            <p>부담 없이 먼저 물어보세요. 견적만 확인하셔도 괜찮습니다.</p>
-            <div className={styles.actions}>
-              <Link href="/contact" className={styles.contactBtn}>프로젝트 문의하기</Link>
-              <Link href="/portfolio" className={styles.backBtn}>목록으로 돌아가기</Link>
-            </div>
+            <p>다른 브랜드의 이야기도 만나보세요.</p>
+            <Link href="/portfolio" className={styles.backBtn}>전체 프로젝트 보기</Link>
           </div>
         </div>
       </article>
+      <FinalCTA />
     </main>
   );
 }

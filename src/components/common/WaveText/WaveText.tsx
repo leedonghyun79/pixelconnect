@@ -57,6 +57,7 @@ interface WaveTextProps {
   /** 줄바꿈은 '\n' 으로 */
   children: string;
   as?: ElementType;
+  id?: string;
   className?: string;
   style?: CSSProperties;
   /** children 안에서 강조할 부분 문자열 + 그 글자들에 줄 클래스 */
@@ -71,6 +72,7 @@ interface WaveTextProps {
 export default function WaveText({
   children,
   as: Tag = 'h2',
+  id,
   className,
   style,
   highlight,
@@ -131,7 +133,7 @@ export default function WaveText({
   });
 
   return (
-    <Tag ref={ref} className={className} style={style} aria-label={children.replace(/\n/g, ' ')}>
+    <Tag ref={ref} id={id} className={className} style={style} aria-label={children.replace(/\n/g, ' ')}>
       {lines.map((words, li) => (
         <Fragment key={li}>
           {words.map((chars, wi) => (

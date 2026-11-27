@@ -1,73 +1,31 @@
-.section {
-  background: #fff;
-  padding: 0 0 72px;
-}
-
-.container {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 0 48px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.cardReveal {
-  display: flex;
-}
-
-.card {
-  flex: 1;
-  background: #fff;
-  border-radius: 24px;
-  padding: 36px 28px;
-  border: 1px solid var(--border-default);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.icon {
-  width: 48px;
-  height: 48px;
-  display: block;
-  margin-bottom: 16px;
-}
-
-.title {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 10px;
-}
-
-.desc {
-  font-size: 14px;
-  color: var(--text-secondary);
-  line-height: 1.5;
-  margin-bottom: 20px;
-  word-break: keep-all;
-}
-
-.features {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.feature {
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--navy-muted);
-  background: var(--navy-pale);
-  padding: 4px 12px;
-  border-radius: 100px;
-}
-
-@media (max-width: 768px) {
+.section { padding: 80px 0 96px; background: #fff; }
+.container { max-width: 1440px; padding: 0 64px; margin: auto; }
+.header { margin-bottom: 40px; }
+.header h2 { font-size: 1.5rem; line-height: 1.4; letter-spacing: -.04em; font-weight: 650; }
+.headerSub { margin-top: 10px; color: #69697f; font-size: 1rem; line-height: 1.8; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.cell { display: flex; min-width: 0; }
+.cell > * { flex: 1; min-width: 0; }
+/* 메인 페이지 서비스 박스와 같은 카드 스타일: 아이콘 → 제목 → 설명 → 체크리스트 */
+.card { padding: 36px 40px 40px; border-radius: 20px; background: #f6f6f9; transition: background .25s, transform .25s; }
+.card:hover { background: #f0f0f5; transform: translateY(-4px); }
+.icon { display: block; margin: -6px 0 20px -8px; }
+.title { font-size: clamp(1.25rem, 1.8vw, 1.6rem); font-weight: 650; letter-spacing: -.045em; margin-bottom: 14px; }
+.desc { font-size: 1rem; color: #68687e; line-height: 1.85; max-width: 530px; }
+.features { display: grid; grid-template-columns: repeat(2, max-content); gap: 10px 32px; margin-top: 24px; }
+.features li { display: flex; align-items: center; gap: 8px; color: #4e4e66; font-size: .9375rem; }
+.features li svg { flex-shrink: 0; color: #d99a1e; }
+@media (max-width: 1100px) { .container { padding: 0 40px; } .grid { gap: 14px; } .card { padding: 28px 28px 32px; } }
+@media (max-width: 680px) {
+  .section { padding: 48px 0 64px; }
   .container { padding: 0 24px; }
-  .grid {
-    grid-template-columns: 1fr;
-  }
+  .header { margin-bottom: 28px; }
+  .header h2 { font-size: 1.25rem; }
+  .headerSub { font-size: .9375rem; margin-top: 8px; }
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .card { padding: 24px 20px 28px; border-radius: 16px; }
+  .icon { width: 60px; height: 60px; margin-bottom: 16px; }
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin-top: 20px; }
+  .features li { font-size: .875rem; }
 }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }

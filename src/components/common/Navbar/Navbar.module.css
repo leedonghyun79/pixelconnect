@@ -16,6 +16,25 @@
   border-bottom-color: rgba(13, 13, 62, 0.12);
 }
 
+.navHome { background: rgba(13, 13, 62, .94); border-bottom-color: rgba(255,255,255,.13); }
+.navHome .inner { max-width: 1440px; padding-left: 64px; padding-right: 64px; }
+.navHome .logo { color: #fff; font-size: 18px; letter-spacing: -.04em; gap: 11px; }
+.navHome .link { color: #c4c4d7; font-size: .9375rem; }
+.navHome .link:hover { color: #fff; }
+.navHome .link::after { background: #ffc85c; }
+.navHome .cta { border-radius: 4px; font-size: .875rem; }
+.navHome .menuBtn span { background: #fff; }
+.navLight { background: #fff; border-bottom-color: rgba(13, 13, 62, .06); }
+.navLight .logo { color: var(--navy); }
+.navLight .link { color: #505065; }
+.navLight .link:hover { color: var(--navy); }
+.navLight .menuBtn span { background: var(--navy); }
+.navLight .cta { border-radius: 100px; }
+/* 서브 페이지: 페이지 타이틀과 이어지도록 맨 위에선 헤더 하단선 숨김 (스크롤 시에만 표시) */
+.navSub:not(.navScrolled) { border-bottom-color: transparent; }
+@media (max-width: 1100px) { .navHome .inner { padding-left: 40px; padding-right: 40px; } }
+@media (max-width: 680px) { .navHome .inner { padding-left: 24px; padding-right: 24px; } .navHome .logo { font-size: 16px; } }
+
 .inner {
   max-width: 1360px;
   margin: 0 auto;
@@ -173,6 +192,7 @@
 
 /* Mobile Menu */
 .mobileMenu {
+  visibility: hidden;
   display: none;
   position: fixed;
   top: var(--nav-height);
@@ -193,6 +213,7 @@
 }
 
 .mobileMenuOpen {
+  visibility: visible;
   opacity: 1;
   pointer-events: auto;
 }

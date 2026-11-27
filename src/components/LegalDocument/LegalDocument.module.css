@@ -1,13 +1,13 @@
 /* ── 페이지 레이아웃 ─────────────────────── */
 .section {
   background: var(--white);
-  padding: 0 0 120px;
+  padding: 64px 0 100px;
 }
 
 .container {
-  max-width: 1360px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 48px;
+  padding: 0 64px;
 }
 
 .doc {
@@ -18,8 +18,8 @@
 
 /* ── 본문 타이포 (페이지·모달 공용) ─────────────────────── */
 .body {
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.85;
   color: var(--text-secondary);
   word-break: keep-all;
 }

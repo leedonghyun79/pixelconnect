@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import styles from './Portfolio.module.css';
 import { portfolioProjects as projects } from '@/data/portfolio';
 import WaveText from '@/components/common/WaveText/WaveText';
 import Reveal from '@/components/common/Reveal/Reveal';
+import PortfolioCard from './PortfolioCard';
 
 interface PortfolioProps {
   hideHeader?: boolean;
@@ -34,34 +34,15 @@ export default function Portfolio({ hideHeader = false }: PortfolioProps) {
 
         <div className={styles.grid}>
           {list.map((p, i) => (
-            <Reveal key={`${p.title}-${i}`} delay={(i % 2) * 0.18}>
-              <Link href={`/portfolio/${p.slug}`} className={styles.card}>
-                <div className={styles.thumb}>
-                  <div className={styles.thumbInner}>
-                    <Image
-                      src={p.img}
-                      alt={p.title}
-                      fill
-                      sizes="(max-width: 600px) 100vw, 640px"
-                      className={styles.thumbImg}
-                    />
-                  </div>
-                  <div className={styles.thumbOverlay}>
-                    <span className={styles.thumbCta} aria-hidden="true">+</span>
-                  </div>
-                </div>
-
-                <div className={styles.cardBody}>
-                  <h3 className={styles.cardTitle}>{p.title}</h3>
-                </div>
-              </Link>
+            <Reveal key={p.slug} delay={(i % 2) * 0.18} className={styles.cell}>
+              <PortfolioCard project={p} />
             </Reveal>
           ))}
         </div>
 
         {!hideHeader && (
           <div className={styles.viewAll}>
-            <Link href="/portfolio" className={styles.viewAllLink}>전체 프로젝트 보기 →</Link>
+            <Link href="/portfolio" className={styles.viewAllLink}>전체 프로젝트 보기</Link>
           </div>
         )}
       </div>
