@@ -66,7 +66,7 @@ interface WaveTextProps {
 }
 
 /**
- * 스크롤에 맞춰 글자가 물결치듯 올라오며 나타나는 텍스트.
+ * 스크롤에 맞춰 글자가 하나씩 흐림 → 선명하게 살짝 올라오며 나타나는 텍스트.
  * scrub 방식이라 스크롤을 올리면 원래(숨김) 상태로 되돌아간다. 데스크톱 전용.
  */
 export default function WaveText({
@@ -88,26 +88,30 @@ export default function WaveText({
     const mm = gsap.matchMedia();
     mm.add(WAVE_DESKTOP_QUERY, () => {
       const chars = el.querySelectorAll<HTMLElement>('[data-wave-char]');
+      // 글자 하나의 등장 시간(1)을 간격(0.06)보다 훨씬 길게 잡아 앞뒤 글자가 겹치며 흐르듯 이어진다.
+      // Lenis 가 이미 스크롤을 부드럽게 하므로 scrub 은 짧게 둬 이중 지연을 피한다.
       const tween = gsap.fromTo(
         chars,
-        { y: (i: number) => waveOffset(i), opacity: 0 },
+        { yPercent: 45, opacity: 0, filter: 'blur(6px)' },
         {
-          y: 0,
+          yPercent: 0,
           opacity: 1,
-          ease: 'sine.out',
-          stagger: { each: 0.07 },
+          filter: 'blur(0px)',
+          duration: 1,
+          ease: 'power2.out',
+          stagger: { each: 0.06 },
           scrollTrigger: {
             trigger: el,
-            start: 'top 95%',
-            end: 'top 30%',
-            scrub: 1.4,
+            start: 'top 92%',
+            end: 'top 58%',
+            scrub: 0.5,
           },
         }
       );
       return () => {
         tween.scrollTrigger?.kill();
         tween.kill();
-        gsap.set(chars, { clearProps: 'transform,opacity' });
+        gsap.set(chars, { clearProps: 'transform,opacity,filter' });
       };
     });
 
