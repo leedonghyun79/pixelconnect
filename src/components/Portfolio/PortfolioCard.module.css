@@ -3,17 +3,13 @@
 .image { position: relative; aspect-ratio: 16 / 11; background: #f3f3f7; overflow: hidden; border: 1px solid #e6e6ed; border-radius: 12px; }
 .thumbnail { object-fit: cover; object-position: top; transition: transform .6s cubic-bezier(.2,.6,.3,1); }
 .card:hover .thumbnail { transform: scale(1.025); }
-.visit { position: absolute; bottom: 18px; right: 18px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: #fff; color: #0d0d3e; border: 1px solid #0d0d3e12; border-radius: 50%; transition: background .2s, transform .2s; }
-.card:hover .visit, .card:focus-visible .visit { background: #ffc85c; transform: translate(2px,-2px); }
 .info { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 20px; }
 .info h3 { font-size: 1.1875rem; letter-spacing: -.035em; font-weight: 650; }
 .info > span { font-size: .8125rem; color: #69697f; flex-shrink: 0; }
 @media (max-width: 680px) {
   .image { border-radius: 10px; }
-  .visit { width: 36px; height: 36px; bottom: 12px; right: 12px; }
-  .visit svg { width: 18px; height: 18px; }
   .info { margin-top: 16px; gap: 12px; }
   .info h3 { font-size: 1.0625rem; }
   .info > span { font-size: .75rem; }
 }
-@media (prefers-reduced-motion: reduce) { .thumbnail, .visit { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .thumbnail { transition: none; } }
