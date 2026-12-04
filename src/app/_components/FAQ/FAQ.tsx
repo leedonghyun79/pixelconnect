@@ -64,7 +64,7 @@ export default function FAQ() {
 
         <div className={styles.bottomCta}>
           더 궁금한 점이 있으신가요?
-          <a href="#contact" className={styles.bottomCtaLink}>문의하기 →</a>
+          <a href="#contact" className={styles.bottomCtaLink}>문의하기</a>
         </div>
       </div>
     </section>

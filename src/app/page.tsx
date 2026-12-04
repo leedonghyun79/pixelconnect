@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowUpRight, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import Hero from './_components/Hero/Hero';
 import Process from './_components/Process/Process';
 import Reveal from '@/components/common/Reveal/Reveal';
@@ -84,7 +84,7 @@ export default function Home() {
 
       <section className={`${styles.section} ${styles.pricing}`} id="pricing" aria-labelledby="pricing-title">
         <div className={styles.container}>
-          <div className={styles.sectionHead}><div><WaveText id="pricing-title">필요에 맞는 제작 플랜</WaveText><WaveText as="p" className={styles.sectionDescription}>규모와 목적에 맞춰 고르시고, 정확한 견적은 상담 후 안내드립니다.</WaveText></div><Link href="/services#pricing" className={styles.textLink}>플랜 상세 보기 <ArrowUpRight size={18} aria-hidden="true" /></Link></div>
+          <div className={styles.sectionHead}><div><WaveText id="pricing-title">필요에 맞는 제작 플랜</WaveText><WaveText as="p" className={styles.sectionDescription}>규모와 목적에 맞춰 고르시고, 정확한 견적은 상담 후 안내드립니다.</WaveText></div><Link href="/services#pricing" className={styles.textLink}>플랜 상세 보기</Link></div>
           <PlanCards />
           <div className={styles.sectionFoot}><p className={styles.priceNote}>호스팅·도메인 비용 별도</p></div>
         </div>

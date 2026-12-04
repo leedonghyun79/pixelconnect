@@ -85,7 +85,7 @@ export default function Process() {
             <div className={styles.asideCta}>
               <p className={styles.asideCtaText}>프로젝트 일정이나 견적이 궁금하세요?</p>
               <Link href="/contact" className={styles.asideCtaBtn}>
-                상담 문의하기 <span aria-hidden="true">→</span>
+                상담 문의하기
               </Link>
             </div>
           </aside>

@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import FlowWave3D from '@/components/FlowWave3D/FlowWave3D';
 import Reveal from '@/components/common/Reveal/Reveal';
 import WaveText from '@/components/common/WaveText/WaveText';
@@ -42,7 +41,7 @@ export default function FinalCTA({ hide3D = false }: FinalCTAProps) {
           </WaveText>
           <Reveal>
             <Link href="/contact" className={`btn btn-accent ${styles.cta}`}>
-              무료 상담 신청하기 <ArrowRight size={18} aria-hidden="true" />
+              무료 상담 신청하기
             </Link>
           </Reveal>
         </div>

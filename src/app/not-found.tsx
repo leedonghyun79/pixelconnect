@@ -60,7 +60,7 @@ export default function NotFound() {
             홈으로 돌아가기
           </Link>
           <Link href="/contact" className={styles.secondary}>
-            문의하기 <span aria-hidden="true">→</span>
+            문의하기
           </Link>
         </div>
 

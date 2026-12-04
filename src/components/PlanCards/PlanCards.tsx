@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { plans } from '@/data/pricing';
 import Reveal from '@/components/common/Reveal/Reveal';
 import styles from './PlanCards.module.css';
@@ -32,7 +32,7 @@ export default function PlanCards() {
               ))}
             </ul>
             <Link href="/contact" className={styles.planButton} aria-label={`${plan.tier} 플랜 문의하기`}>
-              {plan.cta}<ArrowUpRight size={16} aria-hidden="true" />
+              {plan.cta}
             </Link>
           </article>
         </Reveal>
