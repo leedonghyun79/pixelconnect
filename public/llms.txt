@@ -20,7 +20,6 @@
 - 홈: https://pixelconnect.co.kr
 - 서비스: https://pixelconnect.co.kr/services
 - 포트폴리오: https://pixelconnect.co.kr/portfolio
-- 고객 후기: https://pixelconnect.co.kr/reviews
 - 칼럼(홈페이지 제작·운영 인사이트): https://pixelconnect.co.kr/column
 - 문의: https://pixelconnect.co.kr/contact
 

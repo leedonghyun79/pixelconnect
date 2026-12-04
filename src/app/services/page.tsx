@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import PageTitleBanner from '@/components/PageTitleBanner/PageTitleBanner';
 import FinalCTA from '@/components/FinalCTA/FinalCTA';
 import Pricing from '@/app/_components/Pricing/Pricing';
-import { serviceJsonLd } from '@/data/pricing';
+import { priceSummary, serviceJsonLd } from '@/data/pricing';
 import ServiceDetail from './_components/ServiceDetail/ServiceDetail';
 
 export const metadata: Metadata = {
   title: '홈페이지 제작 서비스·비용 안내 | 픽셀커넥트',
-  description: '홈페이지 제작 비용과 서비스 범위 안내. 랜딩페이지 70만원~, 기업 홈페이지 150만원~, 맞춤형 개발은 상담 후 견적. 제작 후 유지보수까지 책임지며 전국 비대면으로 진행합니다.',
+  description: `홈페이지 제작 비용과 서비스 범위 안내. ${priceSummary}, 맞춤형 개발은 상담 후 견적. 제작 후 유지보수까지 책임지며 전국 비대면으로 진행합니다.`,
   alternates: { canonical: 'https://pixelconnect.co.kr/services' },
 };
 

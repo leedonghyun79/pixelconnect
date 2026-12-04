@@ -6,6 +6,7 @@ import 'highlight.js/styles/atom-one-dark.css' // 칼럼 코드 블록 문법 �
 import SmoothScroll from '@/components/common/SmoothScroll/SmoothScroll'
 import Navbar from '@/components/common/Navbar/Navbar'
 import Footer from '@/components/common/Footer/Footer'
+import { priceSummary } from '@/data/pricing'
 // import DevNotice from '@/components/common/DevNotice/DevNotice'
 
 // GA4 측정 ID — NEXT_PUBLIC_GA_ID 환경 변수 (빌드 시점에 인라인됨, 미설정이면 GA 스크립트 미삽입)
@@ -27,9 +28,11 @@ const playfair = Playfair_Display({
   variable: '--font-serif',
 })
 
+const siteDescription = `홈페이지 제작 업체 픽셀커넥트. 기획부터 개발, 오픈 후 유지보수까지 대표가 직접 책임집니다. 전국 비대면 진행, ${priceSummary}.`
+
 export const metadata: Metadata = {
   title: '홈페이지 제작 업체 | 기획부터 유지보수까지 픽셀커넥트',
-  description: '홈페이지 제작 업체 픽셀커넥트. 기획부터 개발, 오픈 후 유지보수까지 대표가 직접 책임집니다. 전국 비대면 진행, 랜딩페이지 70만원~, 기업 홈페이지 150만원~.',
+  description: siteDescription,
   metadataBase: new URL('https://pixelconnect.co.kr'),
   alternates: {
     types: {
@@ -81,9 +84,6 @@ export const metadata: Metadata = {
     ],
   },
 }
-
-const siteDescription =
-  '홈페이지 제작 업체 픽셀커넥트. 기획부터 개발, 오픈 후 유지보수까지 대표가 직접 책임집니다. 전국 비대면 진행, 랜딩페이지 70만원~, 기업 홈페이지 150만원~.'
 
 const jsonLd = {
   '@context': 'https://schema.org',

@@ -1,5 +1,6 @@
 // 요금제 — 화면(Pricing)과 서비스 페이지 Offer JSON-LD 가 같은 데이터를 쓴다.
-// 가격 변경 시 public/llms.txt 도 함께 수정할 것.
+// meta description 가격 문구(priceSummary)도 여기서 자동 생성된다.
+// 가격 변경 시 public/llms.txt 는 정적 파일이라 직접 수정할 것.
 export interface PricingPlan {
   label: string;
   tier: string;
@@ -89,6 +90,23 @@ export const plans: PricingPlan[] = [
     cta: '문의하기',
   },
 ];
+
+/** 250000 → "25만원~" */
+function formatStartPrice(price: number): string {
+  return `${(price / 10000).toLocaleString('ko-KR')}만원~`;
+}
+
+function planPrice(tier: string): string {
+  const plan = plans.find(p => p.tier === tier);
+  if (!plan || plan.price === null) throw new Error(`pricing: ${tier} 시작가 없음`);
+  return formatStartPrice(plan.price);
+}
+
+/**
+ * meta description·JSON-LD 설명문에 넣는 가격 요약.
+ * 하드코딩하면 요금제 변경 때 화면과 메타가 어긋나므로 plans에서 뽑는다.
+ */
+export const priceSummary = `랜딩페이지 ${planPrice('STANDARD')}, 기업 홈페이지 ${planPrice('DELUXE')}`;
 
 /** includes 체인을 따라 이전 플랜 항목까지 펼친 전체 제공 범위 (구조화 데이터용) */
 export function resolveFeatures(plan: PricingPlan): string[] {
