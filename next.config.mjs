@@ -4,6 +4,10 @@ const nextConfig = {
     inlineCss: true,
   },
   poweredByHeader: false,
+  // Next 15.2+ streaming metadata 끔: 기본값이면 Daum·GPTBot·ClaudeBot·Perplexity 등
+  // JS 안 돌리는 크롤러가 <title>/<meta>를 <body> 끝에서 받음. 칼럼 상세는 어차피
+  // 본문도 fetchColumn을 기다리므로 head에 넣어도 TTFB 손해 거의 없음.
+  htmlLimitedBots: /.*/,
   images: {
     domains: ['cdn.pixelconnect.co.kr'],
     formats: ['image/avif', 'image/webp'],
