@@ -10,7 +10,7 @@ const SITE = 'https://pixelconnect.co.kr';
 const staticRoutes: { path: string; lastModified: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { path: '/', lastModified: '2026-09-28', priority: 1, changeFrequency: 'weekly' },
   { path: '/services', lastModified: '2026-09-28', priority: 0.9, changeFrequency: 'monthly' },
-  { path: '/portfolio', lastModified: '2026-09-28', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/portfolio', lastModified: '2026-12-18', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/column', lastModified: '2026-09-28', priority: 0.8, changeFrequency: 'daily' },
   { path: '/contact', lastModified: '2026-09-28', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/privacy', lastModified: '2026-09-28', priority: 0.2, changeFrequency: 'yearly' },
@@ -18,7 +18,7 @@ const staticRoutes: { path: string; lastModified: string; priority: number; chan
 ];
 
 // 포트폴리오 상세 데이터(src/data/portfolio.ts)를 마지막으로 바꾼 날
-const PORTFOLIO_LAST_MODIFIED = '2026-09-15';
+const PORTFOLIO_LAST_MODIFIED = '2026-12-18';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = staticRoutes.map((r) => ({

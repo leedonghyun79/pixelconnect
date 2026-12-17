@@ -82,6 +82,20 @@ export const portfolioProjects: PortfolioProject[] = [
     period: '2025',
     role: '기획 · 디자인 · 개발',
   },
+  {
+    slug: 'dawnlight',
+    title: '새벽빛 청소',
+    category: '청소 · 생활 서비스',
+    img: '/portfolio_img/새벽빛청소_썸네일_목업.webp',
+    images: ['/portfolio_img/새벽빛청소_pc.webp'],
+    mobileImg: '/portfolio_img/새벽빛청소_모바일.webp',
+    url: 'https://dawnlight-cleaning-35pb.vercel.app/',
+    summary: '맡기기 전의 걱정을 먼저 풀어주는 청소 서비스 홈페이지 데모.',
+    overview:
+      '청소 업체를 위한 가상 브랜드 데모 사이트입니다. 추가 비용이나 파손처럼 맡기기 전에 드는 걱정을 현장 견적, 검수, A/S, 보상 기준으로 먼저 풀어주고, 작업 사례마다 공간 면적과 작업 기간을 함께 보여줍니다. 서비스와 사례, 후기를 살펴본 뒤 견적 문의로 자연스럽게 이어지도록 구성했습니다.',
+    period: '2026',
+    role: '기획 · 디자인 · 개발',
+  },
 ];
 
 export function getPortfolioProject(slug: string) {
