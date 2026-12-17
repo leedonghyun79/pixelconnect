@@ -73,9 +73,9 @@ export const portfolioProjects: PortfolioProject[] = [
     slug: 'protex',
     title: '한국정밀운송 특수화물',
     category: '물류 · 운송',
-    img: '/portfolio_img/운송_썸네일_목업.webp',
-    images: ['/portfolio_img/운송_pc.webp'],
-    mobileImg: '/portfolio_img/운송_모바일.webp',
+    img: '/portfolio_img/운송_v2_썸네일_목업.webp',
+    images: ['/portfolio_img/운송_v2_pc.webp'],
+    mobileImg: '/portfolio_img/운송_v2_모바일.webp',
     url: 'https://freight2.netlify.app/',
     summary: '전문성과 안전성을 강조한 특수화물 운송 기업 홈페이지.',
     overview:
